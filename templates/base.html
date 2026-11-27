@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+        {% block head %} {% endblock %}
+        <title>Dan Smith • Computer Scientist</title>
+    </head>
+    <body>
+        <main>
+          {% block content %} {% endblock content %}
+        </main>
+    </body>
+    <footer>
+        <div>
+            <a href="mailto:dansmith.liftoff010@passmail.net" target="_blank">Contact</a> 
+            •
+            <a href="https://github.com/dan-smith-tech" target="_blank">GitHub</a>
+            •
+            <a href="https://www.linkedin.com/in/dan-smith-tech" target="_blank">LinkedIn</a>
+            •
+            <button onclick="window.print()">CV</button>
+        </div>
+        <div>Open source • Dan Smith 2026</div>
+    </footer>
+</html>

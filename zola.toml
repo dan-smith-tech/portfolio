@@ -1,0 +1,12 @@
+base_url = "https://dansmith.tech"
+title = "Dan Smith • Computer Scientist"
+description = "A portfolio of work and experience by Dan Smith."
+author = "Dan Smith"
+
+minify_html = true
+compile_sass = false
+build_search_index = false
+
+[markdown]
+[markdown.highlighting]
+theme = "catppuccin-mocha"

@@ -1,0 +1,32 @@
+h1 {
+    font-size: 90pt;
+}
+
+h1 span {
+    display: block;
+    line-height: 105px;
+}
+
+h1 span:last-child {
+    font-style: italic;
+    color: var(--color-accent);
+}
+
+section.labeled {
+    padding-top: 85px;
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    gap: 35px;
+    border-top: 1px solid var(--color-border);
+}
+
+section .label {
+    font-family: 'monospace';
+    color: var(--color-text-secondary);
+}
+
+section .list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

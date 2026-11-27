@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ get_url(path='index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% set about = get_page(path="about.md") %}
+{% set projects = get_section(path="projects/_index.md") %}
+{% set roles = get_section(path="roles/_index.md") %}
+
+<section>
+    <h1>
+        <span>Dan</span>
+        <span>Smith</span>
+    </h1>
+</section>
+
+<section>
+  {{ about.content | safe }}
+</section>
+
+<section class="labeled">
+  <div class="label">
+     <p>projects</p>
+  </div>
+  <div class="list">
+      {% for page in projects.pages %}
+        <article>
+            <p>
+                <a href="{{ page.permalink }}">
+                    <strong>{{ page.title }}</strong> - {{ page.description }}
+                </a>
+            </p>
+        </article>
+      {% endfor %}
+  </div>
+</section>
+
+<section class="labeled">
+  <div class="label">
+     <p>roles</p>
+  </div>
+  <div class="list">
+      {% for page in roles.pages %}
+        <article>
+            <p>
+                <a href="{{ page.permalink }}">
+                    <strong>{{ page.extra.organisation }}</strong> - {{ page.title }}
+                </a>
+            </p>
+        </article>
+      {% endfor %}
+  </div>
+</section>
+
+{% endblock content %}
