@@ -1,7 +1,0 @@
-+++
-+++
-
-- Linux
-- Python
-- PyTorch
-- Rust

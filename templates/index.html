@@ -19,6 +19,11 @@
 
 <section>
   {{ about.content | safe }}
+    <div class="row">
+        {% for item in about.extra.items %}
+          <span class="pill">{{ item }}</span>
+        {% endfor %}
+    </div>
 </section>
 
 <section class="labeled">

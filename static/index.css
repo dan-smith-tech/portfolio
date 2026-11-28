@@ -21,7 +21,7 @@ section.labeled {
 }
 
 section .label {
-    font-family: 'monospace';
+    font-family: "monospace";
     color: var(--color-text-secondary);
 }
 
@@ -29,4 +29,20 @@ section .list {
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+section .row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 15px;
+    font-family: "monospace";
+    font-size: 9.5pt;
+}
+
+section .pill {
+    padding: 3px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
 }
