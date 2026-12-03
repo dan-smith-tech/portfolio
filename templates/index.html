@@ -6,6 +6,8 @@
     {% set about = get_page(path="about.md") %}
     {% set projects = get_section(path="projects/_index.md") %}
     {% set roles = get_section(path="roles/_index.md") %}
+    {% set education = get_section(path="education/_index.md") %}
+    {% set achievements = get_page(path="achievements.md") %}
     <section>
         <h1>
             <span>Dan</span>
@@ -22,14 +24,14 @@
     </section>
     <section class="labeled">
         <div class="label">
-            <p>projects</p>
+            <p>roles</p>
         </div>
         <div class="list">
-            {% for page in projects.pages %}
+            {% for page in roles.pages %}
                 <article>
                     <p>
                         <a href="{{ page.permalink }}">
-                            <strong>{{ page.title }}</strong> - {{ page.description }}
+                            <strong>{{ page.extra.organisation }}</strong> - {{ page.description }}
                         </a>
                     </p>
                 </article>
@@ -38,14 +40,14 @@
     </section>
     <section class="labeled">
         <div class="label">
-            <p>roles</p>
+            <p>projects</p>
         </div>
         <div class="list">
-            {% for page in roles.pages %}
+            {% for page in projects.pages %}
                 <article>
                     <p>
                         <a href="{{ page.permalink }}">
-                            <strong>{{ page.extra.organisation }}</strong> - {{ page.title }}
+                            <strong>{{ page.title }}</strong> - {{ page.description }}
                         </a>
                     </p>
                 </article>
