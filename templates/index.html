@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ get_url(path='index.css') }}">
+    <script type="module" src="{{ get_url(path='boids.js') }}"></script>
 {% endblock %}
 {% block content %}
     {% set about = get_page(path="about.md") %}
@@ -8,11 +9,12 @@
     {% set roles = get_section(path="roles/_index.md") %}
     {% set education = get_section(path="education/_index.md") %}
     {% set achievements = get_page(path="achievements.md") %}
-    <section>
+    <section id="hero">
         <h1>
             <span>Dan</span>
             <span>Smith</span>
         </h1>
+        <canvas id="boids"></canvas>
     </section>
     <section>
         {{ about.content | safe }}
