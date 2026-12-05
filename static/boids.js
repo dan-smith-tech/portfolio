@@ -1,5 +1,6 @@
 const BOID_SIZE = 3;
 const BOID_COUNT = 15;
+const BOID_SPEED = 1;
 
 class Boid {
   constructor(boundsWidth, boundsHeight) {
@@ -11,11 +12,26 @@ class Boid {
       bottom: boundsHeight - BOID_SIZE,
       left: BOID_SIZE,
     };
+
     this.x = Math.random() * (this.bounds.width - BOID_SIZE * 2) + BOID_SIZE;
     this.y = Math.random() * (this.bounds.height - BOID_SIZE * 2) + BOID_SIZE;
+
+    const dir = Math.random() * Math.PI * 2;
+    this.dx = Math.cos(dir);
+    this.dy = Math.sin(dir);
   }
 
-  update(others) {}
+  update(others) {
+    this.x += this.dx * BOID_SPEED;
+    this.y += this.dy * BOID_SPEED;
+
+    if (this.x >= this.bounds.right || this.x <= this.bounds.left) {
+      this.dx = -this.dx;
+    }
+    if (this.y <= this.bounds.top || this.y >= this.bounds.bottom) {
+      this.dy = -this.dy;
+    }
+  }
 
   draw(ctx) {
     ctx.beginPath();
