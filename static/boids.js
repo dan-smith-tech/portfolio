@@ -1,6 +1,6 @@
 const BOID_SIZE = 3;
 const BOID_COUNT = 15;
-const BOID_SPEED = 1;
+const BOID_SPEED = 85;
 
 class Boid {
   constructor(boundsWidth, boundsHeight) {
@@ -21,9 +21,9 @@ class Boid {
     this.dy = Math.sin(dir);
   }
 
-  update(others) {
-    this.x += this.dx * BOID_SPEED;
-    this.y += this.dy * BOID_SPEED;
+  update(delta, others) {
+    this.x += this.dx * BOID_SPEED * delta;
+    this.y += this.dy * BOID_SPEED * delta;
 
     if (this.x >= this.bounds.right || this.x <= this.bounds.left) {
       this.dx = -this.dx;
@@ -45,6 +45,7 @@ class Flock {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
+    this.timestamp = performance.now();
 
     this.boids = Array.from(
       { length: BOID_COUNT },
@@ -72,8 +73,14 @@ class Flock {
         this.canvas.clientHeight,
       );
 
+      const delta = (time - this.timestamp) / 1000;
+      this.timestamp = time;
+
       for (const boid of this.boids) {
-        boid.update(this.boids.filter((element) => element != boid));
+        boid.update(
+          delta,
+          this.boids.filter((element) => element != boid),
+        );
         boid.draw(this.ctx);
       }
     };
